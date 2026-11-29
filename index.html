@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10101b">
+<title>DHAI CHEST • TikTok Chest Demo</title>
+<style>
+:root{--bg:#10101b;--panel:#1b1b2b;--pink:#ff3e83;--cyan:#28e6d2;--gold:#ffd36a;--muted:#a9a9c1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(ellipse at 50% -20%,#3a1c56 0%,transparent 55%),linear-gradient(160deg,#10101b,#15152a 65%,#10101b)}
+.wrap{max-width:760px;margin:auto;padding:22px 16px 42px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:900;letter-spacing:1px;font-size:20px}.brand span{color:var(--cyan)}
+.tag{border:1px solid #ffffff24;border-radius:999px;padding:7px 11px;color:var(--muted);font-size:12px}
+.hero{text-align:center;padding:35px 0 20px}
+.kicker{color:var(--cyan);font-weight:800;letter-spacing:3px;font-size:11px}
+h1{font-size:clamp(30px,8vw,48px);line-height:1.05;margin:12px 0;background:linear-gradient(90deg,#fff,var(--cyan),#ff8ab8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);line-height:1.6;max-width:500px;margin:0 auto}
+.card{background:linear-gradient(145deg,#222239ee,#171728ee);border:1px solid #ffffff18;border-radius:26px;padding:22px;box-shadow:0 22px 70px #0005}
+.chest-area{height:230px;display:grid;place-items:center;position:relative;overflow:hidden}
+.glow{position:absolute;width:170px;height:170px;border-radius:50%;background:#ffcc4930;filter:blur(25px)}
+.chest{position:relative;font-size:112px;filter:drop-shadow(0 15px 15px #0008);transition:transform .4s}
+.chest.open{animation:open .7s ease-in-out}
+@keyframes open{0%{transform:scale(1) rotate(0)}35%{transform:scale(1.18) rotate(-8deg)}70%{transform:scale(1.12) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+.scanline{height:4px;width:80%;border-radius:9px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);position:absolute;top:20%;opacity:0}
+.scanning .scanline{opacity:1;animation:scan 1.4s linear infinite}
+@keyframes scan{from{top:15%}to{top:85%}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 18px}
+.stat{background:#ffffff08;border:1px solid #ffffff10;border-radius:15px;padding:12px 8px;text-align:center}
+.stat b{display:block;font-size:19px;color:var(--gold)}.stat small{color:var(--muted);font-size:11px}
+button{border:0;cursor:pointer;font:inherit;font-weight:900;border-radius:15px;padding:15px 18px}
+.primary{width:100%;color:#10101b;background:linear-gradient(100deg,var(--cyan),#8af7e8);box-shadow:0 8px 28px #28e6d233}
+.primary:disabled{opacity:.6;cursor:wait}
+.note{font-size:12px;line-height:1.55;color:var(--muted);text-align:center;margin:13px 0 0}
+.result{display:none;margin-top:16px;border:1px solid #ffd36a55;background:#ffd36a12;border-radius:16px;padding:15px;text-align:center}
+.result.show{display:block}.result strong{display:block;color:var(--gold);font-size:22px;margin:5px}
+.log{margin-top:16px;color:var(--muted);font-size:12px;min-height:18px;text-align:center}
+.footer{text-align:center;color:#77778f;font-size:11px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">DHAI <span>CHEST</span></div><div class="tag">CHEST SCANNER • DEMO</div></div>
+  <header class="hero">
+    <div class="kicker">TREASURE HUNT</div>
+    <h1>QUÉT RƯƠNG<br>NHẬN BẤT NGỜ</h1>
+    <p class="sub">Giao diện săn rương phong cách TikTok với hiệu ứng quét neon và mở rương.</p>
+  </header>
+  <main class="card">
+    <div class="chest-area" id="area">
+      <div class="glow"></div><div class="scanline"></div>
+      <div class="chest" id="chest" aria-label="Rương kho báu">🎁</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="scans">0</b><small>Lượt quét demo</small></div>
+      <div class="stat"><b>✨</b><small>Hiệu ứng</small></div>
+      <div class="stat"><b>LIVE</b><small>Trạng thái</small></div>
+    </div>
+    <button class="primary" id="scan">🔎 QUÉT RƯƠNG NGAY</button>
+    <div class="result" id="result">🎉 <strong>Rương đã được tìm thấy!</strong><span id="prize">Bạn nhận được phần thưởng demo.</span></div>
+    <div class="log" id="log">Sẵn sàng bắt đầu quét…</div>
+    <p class="note">Đây là bản demo giao diện. Không kết nối tài khoản TikTok, không mở rương thật và không nhận xu/phần thưởng thật.</p>
+  </main>
+  <div class="footer">DHAI CHEST • Fan-made demo interface</div>
+</div>
+<script>
+const btn=document.getElementById('scan'), area=document.getElementById('area'), chest=document.getElementById('chest'), log=document.getElementById('log'), result=document.getElementById('result'), scans=document.getElementById('scans');
+const prizes=['✨ Rương may mắn','💎 Kho báu bí ẩn','🎊 Rương đặc biệt','🌟 Phần thưởng bất ngờ'];
+btn.addEventListener('click',()=>{
+ if(btn.disabled)return;
+ btn.disabled=true;result.classList.remove('show');chest.textContent='🎁';chest.classList.remove('open');area.classList.add('scanning');
+ log.textContent='Đang dò tín hiệu rương…';
+ setTimeout(()=>log.textContent='Đang quét khu vực…',700);
+ setTimeout(()=>{
+  area.classList.remove('scanning');chest.textContent='🧰';chest.classList.add('open');
+  document.getElementById('prize').textContent=prizes[Math.floor(Math.random()*prizes.length)]+' (demo)';
+  result.classList.add('show');scans.textContent=Number(scans.textContent)+1;
+  log.textContent='Hoàn tất quét demo!';btn.disabled=false;
+ },1900);
+});
+</script>
+</body>
+</html>
